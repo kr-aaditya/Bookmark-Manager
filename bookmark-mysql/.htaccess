@@ -1,0 +1,4 @@
+# Keep source, config and data files private when served by Apache (XAMPP).
+# Only the public/ folder is reachable from a browser.
+Options -Indexes
+Require all denied
