@@ -226,10 +226,10 @@ foreach ($category_names as $cat) {
 </header>
 <dialog id="importDialog" aria-labelledby="importTitle">
   <h2 id="importTitle">Import XML</h2>
-  <p>Merge a Bookmark Manager export. Existing URLs and matching notes in each category will be skipped.</p>
+  <p>Merge a Bookmark Manager export or an XBEL bookmark file. Existing URLs and matching notes in each category will be skipped.</p>
   <form method="post" enctype="multipart/form-data">
     <?php csrf_field(); ?>
-    <input type="file" name="backup" accept=".xml" aria-label="XML backup" required>
+    <input type="file" name="backup" aria-label="XML backup" required>
     <div class="actions">
       <button type="button" onclick="this.closest('dialog').close()">Cancel</button>
       <button class="primary" name="import">Import XML</button>

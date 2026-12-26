@@ -66,7 +66,7 @@ The theme follows the device preference until you choose **Light mode** or **Dar
 
 ## XML backups
 
-**Export XML** downloads all categories, links, titles and notes. Treat this file as private. **Import XML** accepts this app’s exports up to 10 MB, subject to PHP upload limits. Imports merge by category name and skip matching URLs and identical notes within a category. Back up before importing. A write failure can leave a partial import.
+**Export XML** downloads all categories, links, titles and notes. Treat this file as private. **Import XML** accepts this app’s exports and XBEL bookmark files up to 10 MB, subject to PHP upload limits. XBEL folders become categories (nested folders use `Parent / Child` names); bookmarks stored directly in the XBEL root go into **Imported Bookmarks**. Imports merge by category name and skip matching URLs and identical notes within a category. Back up before importing. A write failure can leave a partial import.
 
 ## 📥 Adding bookmarks – smart preview
 
