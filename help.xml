@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<help>
+    <topic>
+        <question>How do I add a bookmark?</question>
+        <answer>Open Library, paste one link per line, choose or type a category, then select Save bookmarks.</answer>
+    </topic>
+    <topic>
+        <question>How do I add a note to a link?</question>
+        <answer>Write the note on the line below the link.</answer>
+    </topic>
+    <topic>
+        <question>How do I edit or delete an entry?</question>
+        <answer>Open its category in Library and select Edit or the trash icon.</answer>
+    </topic>
+    <topic>
+        <question>How do I back up my bookmarks?</question>
+        <answer>Open XML backup and select Download XML. Keep the file private.</answer>
+    </topic>
+    <topic>
+        <question>I forgot my password. What now?</question>
+        <answer>Select Forgot password on the sign-in page and enter your recovery code, or ask the administrator for a temporary code.</answer>
+    </topic>
+</help>

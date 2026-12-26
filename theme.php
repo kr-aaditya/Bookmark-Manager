@@ -41,7 +41,32 @@ function icon($name) {
 }
 
 function brand() {
-    return '<span class="brand"><span class="logo">' . icon('mark') . '</span>Pro Bookmark Manager</span>';
+    return '<a class="brand" href="index.php"><span class="logo">' . icon('mark') . '</span>Pro Bookmark Manager</a>';
+}
+
+// Shared header. $active is the current page's file name.
+function site_header($active) {
+    global $user, $admin;
+    $links = ['index.php' => 'Home'];
+    if (!empty($user)) {
+        $links += ['bookmarks.php' => 'Library', 'search.php' => 'Search', 'stats.php' => 'Statistics',
+            'backup.php' => 'XML backup', 'profile.php' => 'Profile'];
+        if (!empty($admin)) $links['admin.php'] = 'Admin';
+    }
+    $links['help.php'] = 'Help';
+    if (empty($user)) $links['bookmarks.php'] = 'Sign in';
+
+    echo '<header><div class="wrap bar">' . brand() . '<div class="bar-tools">' . theme_button();
+    if (!empty($user)) {
+        echo '<form method="post">';
+        csrf_field();
+        echo '<button name="logout">' . icon('exit') . ' Sign out</button></form>';
+    }
+    echo '</div><nav class="site-nav" aria-label="Main">';
+    foreach ($links as $file => $label) {
+        echo '<a class="button" href="' . $file . '"' . ($file === $active ? ' aria-current="page"' : '') . '>' . $label . '</a>';
+    }
+    echo '</nav></div></header>';
 }
 
 function theme_button() {

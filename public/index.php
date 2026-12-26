@@ -1,1 +1,1 @@
-<?php header('Location: bookmarks.php');
+<?php require dirname(__DIR__) . '/home.php';

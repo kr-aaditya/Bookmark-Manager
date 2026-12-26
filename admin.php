@@ -65,12 +65,7 @@ $stats = [
     <?php require __DIR__ . '/theme.php'; ?>
 </head>
 <body>
-<header><div class="wrap bar">
-    <?= brand() ?>
-    <nav><a class="button" href="bookmarks.php">Back to library</a><?= theme_button() ?>
-        <form method="post"><?php csrf_field(); ?><button name="logout">Sign out</button></form>
-    </nav>
-</div></header>
+<?php site_header('admin.php'); ?>
 <main class="wrap admin-panel">
     <div class="intro"><div><h1>Administration</h1>
         <p>Signed in as <?= h($user['name']) ?> · Times in IST</p></div></div>

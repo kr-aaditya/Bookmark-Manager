@@ -61,7 +61,7 @@ if ($post && isset($_POST['import'])) {
     } catch (InvalidArgumentException | RuntimeException $e) {
         $_SESSION['notice'] = $e->getMessage();
     }
-    header('Location: bookmarks.php', true, 303);
+    header('Location: backup.php', true, 303);
     exit;
 }
 $notice = $_SESSION['notice'] ?? '';
@@ -209,33 +209,7 @@ foreach ($category_names as $cat) {
   <script async onload="window.enableSorting?.()" src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.2/Sortable.min.js"></script>
 </head>
 <body>
-<header>
-  <div class="wrap bar">
-    <?= brand() ?>
-    <nav aria-label="Library tools">
-      <?php if ($admin): ?><a class="button" href="admin.php">Admin</a><?php endif; ?>
-      <button type="button" onclick="document.getElementById('importDialog').showModal()"><?= icon('upload') ?> Import XML</button>
-      <a class="button" href="?export=xml"><?= icon('download') ?> Export XML</a>
-      <?= theme_button() ?>
-      <form method="post">
-        <?php csrf_field(); ?>
-        <button name="logout"><?= icon('exit') ?> Sign out</button>
-      </form>
-    </nav>
-  </div>
-</header>
-<dialog id="importDialog" aria-labelledby="importTitle">
-  <h2 id="importTitle">Import XML</h2>
-  <p>Merge a Bookmark Manager export or an XBEL bookmark file. Existing URLs and matching notes in each category will be skipped.</p>
-  <form method="post" enctype="multipart/form-data">
-    <?php csrf_field(); ?>
-    <input type="file" name="backup" aria-label="XML backup" required>
-    <div class="actions">
-      <button type="button" onclick="this.closest('dialog').close()">Cancel</button>
-      <button class="primary" name="import">Import XML</button>
-    </div>
-  </form>
-</dialog>
+<?php site_header('bookmarks.php'); ?>
 <main class="wrap">
   <?php if (isset($_SESSION['code'])): ?>
     <div class="notice" role="status">

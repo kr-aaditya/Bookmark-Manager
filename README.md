@@ -28,11 +28,29 @@ Filter bookmarks across all categories.
 
 - - -
 
+## Pages
+
+| Page | File | What it does |
+|---|---|---|
+| Home | `public/index.php` | Introduction and shortcuts |
+| Sign in / Register / Reset | `public/bookmarks.php?account=…` | Accounts |
+| Library | `public/bookmarks.php` | Add, edit, delete and sort bookmarks |
+| Search | `public/search.php` | SQL search with a category filter |
+| Statistics | `public/stats.php` | Counts and bar charts |
+| XML backup | `public/backup.php` | Export, import and preview XML |
+| Profile | `public/profile.php` | Change password |
+| Help | `public/help.php` | Questions loaded from `help.xml` |
+| Admin | `public/admin.php` | Manage members (administrator only) |
+
+Built with HTML, CSS, JavaScript, XML, PHP and SQL (MySQL).
+
+- - -
+
 ## Setup with XAMPP (Windows)
 
 1. Copy this folder to `C:\xampp\htdocs\bookmark`.
 2. Open the XAMPP Control Panel and start **Apache** and **MySQL**.
-3. Open <http://localhost/bookmark/public/>. The first run creates the `bookmark_manager` database and its tables automatically, then asks you to create the administrator account.
+3. Open <http://localhost/bookmark/public/>, select **Sign in**. The first run creates the `bookmark_manager` database and its tables automatically, then asks you to create the administrator account.
 
 Database defaults are in `config.php` (they match a fresh XAMPP: host `127.0.0.1`, port `3306`, user `root`, empty password). To change them on your machine, copy `config.local.example.php` to `config.local.php` and edit it; that file is ignored by Git. If you prefer to build the database yourself, create `bookmark_manager` in phpMyAdmin and import `database.sql`.
 

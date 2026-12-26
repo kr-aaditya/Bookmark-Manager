@@ -236,3 +236,25 @@ dialog p { margin-bottom: 20px }
 @media (prefers-reduced-motion: no-preference) {
     .chart span { transition: height .3s ease-out }
 }
+
+/* Shared navigation and the extra pages */
+a.brand { color: var(--ink); text-decoration: none }
+.bar { flex-wrap: wrap; padding-top: 12px }
+.bar-tools { display: flex; align-items: center; gap: 6px }
+.site-nav { width: 100%; flex-wrap: wrap; justify-content: flex-start; padding-bottom: 10px }
+.site-nav [aria-current=page] { background: var(--soft); color: var(--accent) }
+.page { padding-block: 36px 60px }
+.panel { display: block; background: var(--paper); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); padding: 22px; margin-top: 16px; overflow-wrap: anywhere; color: var(--ink); text-decoration: none }
+.hero { text-align: center; padding-block: 28px }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px }
+.grid h2 { margin-top: 12px }
+.page .metrics { margin: 18px 0 0 }
+.bar-row { display: grid; grid-template-columns: minmax(90px, 30%) 1fr auto; gap: 12px; align-items: center; margin-top: 12px }
+.track { background: var(--page); border-radius: 6px; height: 14px; overflow: hidden }
+.track i { display: block; height: 100%; background: var(--accent) }
+pre { max-height: 360px; overflow: auto; background: var(--page); padding: 14px; border-radius: 10px; white-space: pre-wrap }
+summary { cursor: pointer; font-weight: 600 }
+@media (max-width: 670px) {
+    .site-nav { justify-content: flex-start }
+    .site-nav #theme, .bar-tools #theme { position: static }
+}

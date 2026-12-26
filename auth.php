@@ -60,6 +60,11 @@ if ($user && $user['enabled'] && (int)$user['version'] === $_SESSION['version'])
     return;
 }
 unset($_SESSION['uid'], $_SESSION['version'], $_SESSION['manage'], $_SESSION['code']);
+if (defined('PUBLIC_PAGE')) { // Home and Help are readable without signing in
+    $user = false;
+    $admin = false;
+    return;
+}
 if (defined('CATEGORY_API')) {
     http_response_code(401);
     exit('[]');
@@ -121,7 +126,7 @@ if ($post && isset($_POST['username'], $_POST['password'])) {
 <?php require __DIR__ . '/theme.php'; ?>
 </head>
 <body class="auth">
-<header><div class="wrap bar"><?= brand() ?><?= theme_button() ?></div></header>
+<?php $user = false; site_header('bookmarks.php'); ?>
 <main class="auth-panel">
     <div class="art" aria-hidden="true">
         <div class="stack"><span></span><span></span><span><?= icon('mark') ?></span></div>
